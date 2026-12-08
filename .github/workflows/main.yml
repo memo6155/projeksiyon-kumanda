@@ -79,8 +79,8 @@ jobs:
                   applicationId "com.kumandarus.app"
                   minSdk 26
                   targetSdk 34
-                  versionCode 23
-                  versionName "23.0"
+                  versionCode 24
+                  versionName "24.0"
               }
 
               compileOptions {
@@ -198,13 +198,15 @@ jobs:
                   android:allowBackup="true"
                   android:icon="@mipmap/ic_launcher"
                   android:roundIcon="@mipmap/ic_launcher"
-                  android:label="Kumandarus"
-                  android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+                  android:label="kumandarus"
+                  android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
                   android:hardwareAccelerated="true">
                   <activity
                       android:name=".MainActivity"
                       android:exported="true"
+                      android:launchMode="singleTask"
                       android:screenOrientation="portrait"
+                      android:windowSoftInputMode="adjustPan|stateHidden"
                       android:configChanges="orientation|screenSize|keyboardHidden">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
@@ -232,14 +234,18 @@ jobs:
               -webkit-touch-callout: none;
               -webkit-tap-highlight-color: transparent;
             }
+            .kb-input {
+              user-select: text;
+              -webkit-user-select: text;
+            }
             body {
               font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-              background: radial-gradient(circle at 50% 0%, #172033 0%, #0b0e14 70%);
+              background: radial-gradient(circle at 50% 0%, #172033 0%, #0b0e14 72%);
               color: #f1f5f9;
               height: 100vh;
               display: flex;
               flex-direction: column;
-              justify-content: space-between;
+              justify-content: flex-end;
               padding: 10px 14px 12px;
               overflow: hidden;
             }
@@ -252,79 +258,90 @@ jobs:
               stroke-linejoin: round;
               fill: none;
               flex-shrink: 0;
+              pointer-events: none;
             }
 
-            /* EN ÜST ALAN: YALNIZCA ŞIK LOGO & BAŞLIK (SIFIR BUTON) */
-            .brand-zone {
+            /* Üst Boşluk Alanı: Yalnızca Uygulama İsmi */
+            .brand-hero {
+              flex: 1;
+              min-height: 40px;
               display: flex;
               flex-direction: column;
               align-items: center;
               justify-content: center;
-              padding: 8px 0 2px;
               pointer-events: none;
             }
-            .brand-title {
-              font-size: 24px;
+            .brand-name {
+              font-size: 26px;
               font-weight: 900;
               letter-spacing: 5px;
               background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 50%, #818cf8 100%);
               -webkit-background-clip: text;
               -webkit-text-fill-color: transparent;
-              text-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+              filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.35));
             }
-            .brand-sub {
+            .brand-caption {
               font-size: 10px;
               font-weight: 600;
-              letter-spacing: 2px;
+              letter-spacing: 2.2px;
               color: #94a3b8;
               text-transform: uppercase;
-              margin-top: 2px;
+              margin-top: 3px;
               opacity: 0.8;
             }
 
-            /* YÖN TUŞLARININ ÜSTÜNE TAŞINAN KONTROL BUTONLARI */
-            .header-cluster {
+            /* Alt Ergonomik Kontrol Kabuğu */
+            .thumb-deck {
+              width: 100%;
+              max-width: 420px;
+              margin: 0 auto;
+              display: flex;
+              flex-direction: column;
+              gap: 7px;
+            }
+
+            /* Güç, Bağlantı Durumu ve Bluetooth Barı (Her İki Modda Görünür) */
+            .top-actions {
               width: 100%;
               display: flex;
               align-items: center;
               justify-content: space-between;
               gap: 8px;
-              margin-bottom: 6px;
             }
             .icon-pill {
               width: 44px;
               height: 42px;
               border-radius: 13px;
-              background: rgba(30, 41, 59, 0.65);
-              border: 1px solid rgba(255, 255, 255, 0.07);
+              background: rgba(30, 41, 59, 0.68);
+              border: 1px solid rgba(255, 255, 255, 0.08);
               color: #cbd5e1;
               display: flex;
               align-items: center;
               justify-content: center;
+              cursor: pointer;
               transition: transform 0.1s, background 0.15s;
-              font-size: 11px;
-              font-weight: 800;
             }
             .icon-pill:active {
               transform: scale(0.92);
-              background: rgba(51, 65, 85, 0.9);
+              background: rgba(51, 65, 85, 0.92);
             }
             .icon-pill.power {
               color: #f87171;
-              border-color: rgba(248, 113, 113, 0.35);
+              border-color: rgba(248, 113, 113, 0.38);
             }
             .status-pill {
               flex: 1;
               height: 42px;
               border-radius: 13px;
-              background: rgba(30, 41, 59, 0.65);
-              border: 1px solid rgba(255, 255, 255, 0.07);
+              background: rgba(30, 41, 59, 0.68);
+              border: 1px solid rgba(255, 255, 255, 0.08);
               display: flex;
               align-items: center;
               justify-content: center;
               gap: 7px;
               padding: 0 10px;
               overflow: hidden;
+              cursor: pointer;
             }
             .dot {
               width: 8px;
@@ -350,19 +367,19 @@ jobs:
               text-overflow: ellipsis;
             }
 
+            /* Jiroskop Sihirli İmleç Çubuğu */
             .gyro-bar {
               width: 100%;
               display: flex;
               align-items: center;
               gap: 8px;
-              margin-bottom: 8px;
             }
             .gyro-btn {
               flex: 1;
               height: 38px;
               border-radius: 11px;
               background: rgba(30, 41, 59, 0.6);
-              border: 1px solid rgba(56, 189, 248, 0.2);
+              border: 1px solid rgba(56, 189, 248, 0.22);
               color: #cbd5e1;
               font-size: 12px;
               font-weight: 600;
@@ -370,55 +387,48 @@ jobs:
               align-items: center;
               justify-content: center;
               gap: 7px;
+              cursor: pointer;
             }
             .gyro-btn.active {
-              background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(37, 99, 235, 0.35));
+              background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(37, 99, 235, 0.36));
               border-color: #38bdf8;
               color: #38bdf8;
             }
             .sens-pill {
               height: 38px;
-              padding: 0 10px;
+              padding: 0 11px;
               border-radius: 11px;
               background: rgba(30, 41, 59, 0.6);
-              border: 1px solid rgba(255, 255, 255, 0.07);
+              border: 1px solid rgba(255, 255, 255, 0.08);
               color: #94a3b8;
               font-size: 11px;
               font-weight: 700;
+              cursor: pointer;
             }
 
-            .main-stage {
-              flex: 1;
-              display: flex;
-              flex-direction: column;
-              justify-content: center;
-              align-items: center;
-              min-height: 0;
-              margin: 4px 0;
-            }
+            /* Sekme Panelleri (Sabit Dengeli Yükseklik) */
             .stage-panel {
               display: none;
               width: 100%;
-              height: 100%;
+              height: 348px;
               flex-direction: column;
-              justify-content: space-evenly;
+              justify-content: space-between;
               align-items: center;
             }
             .stage-panel.active {
               display: flex;
             }
 
+            /* D-Pad Halkası (Çakışmasız Koordinatlar) */
             .dpad-ring {
               position: relative;
               width: 204px;
               height: 204px;
               border-radius: 50%;
               background: linear-gradient(145deg, #161e2e, #0f1420);
-              border: 1px solid rgba(255, 255, 255, 0.08);
+              border: 1px solid rgba(255, 255, 255, 0.09);
               box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.06);
-              display: flex;
-              align-items: center;
-              justify-content: center;
+              flex-shrink: 0;
             }
             .dpad-ring.gyro-on {
               border-color: rgba(56, 189, 248, 0.45);
@@ -426,12 +436,15 @@ jobs:
             }
             .d-btn {
               position: absolute;
-              background: transparent;
-              border: none;
+              background: rgba(30, 41, 59, 0.24);
+              border: 1px solid rgba(255, 255, 255, 0.04);
               color: #94a3b8;
               display: flex;
               align-items: center;
               justify-content: center;
+              touch-action: none;
+              cursor: pointer;
+              z-index: 1;
             }
             .d-btn svg {
               width: 24px;
@@ -440,18 +453,22 @@ jobs:
             }
             .d-btn.pressed, .d-btn:active {
               color: #38bdf8;
-              background: rgba(56, 189, 248, 0.12);
+              background: rgba(56, 189, 248, 0.2);
+              border-color: rgba(56, 189, 248, 0.48);
             }
-            .d-up { top: 5px; left: 52px; width: 100px; height: 60px; border-radius: 36px 36px 12px 12px; }
-            .d-down { bottom: 5px; left: 52px; width: 100px; height: 60px; border-radius: 12px 12px 36px 36px; }
-            .d-left { left: 5px; top: 52px; width: 60px; height: 100px; border-radius: 36px 12px 12px 36px; }
-            .d-right { right: 5px; top: 52px; width: 60px; height: 100px; border-radius: 12px 36px 36px 12px; }
+            .d-up { top: 4px; left: 58px; width: 88px; height: 56px; border-radius: 44px 44px 12px 12px; }
+            .d-down { bottom: 4px; left: 58px; width: 88px; height: 56px; border-radius: 12px 12px 44px 44px; }
+            .d-left { left: 4px; top: 58px; width: 56px; height: 88px; border-radius: 44px 12px 12px 44px; }
+            .d-right { right: 4px; top: 58px; width: 56px; height: 88px; border-radius: 12px 44px 44px 12px; }
             .d-ok {
-              width: 78px;
-              height: 78px;
+              position: absolute;
+              left: 66px;
+              top: 66px;
+              width: 72px;
+              height: 72px;
               border-radius: 50%;
               background: linear-gradient(145deg, #1e293b, #111827);
-              border: 1px solid rgba(255, 255, 255, 0.1);
+              border: 1px solid rgba(255, 255, 255, 0.12);
               box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
               color: #f8fafc;
               font-size: 14px;
@@ -460,13 +477,16 @@ jobs:
               flex-direction: column;
               align-items: center;
               justify-content: center;
+              touch-action: none;
               cursor: pointer;
+              z-index: 2;
             }
             .d-ok small {
               font-size: 9px;
-              font-weight: 500;
+              font-weight: 600;
               color: #38bdf8;
               margin-top: 2px;
+              pointer-events: none;
             }
             .d-ok.pressed, .d-ok:active {
               transform: scale(0.94);
@@ -474,6 +494,7 @@ jobs:
               color: #fff;
             }
 
+            /* Alt Menü ve Ses Satırları */
             .control-rows {
               width: 100%;
               display: flex;
@@ -488,8 +509,8 @@ jobs:
             .soft-btn {
               height: 42px;
               border-radius: 12px;
-              background: rgba(30, 41, 59, 0.55);
-              border: 1px solid rgba(255, 255, 255, 0.06);
+              background: rgba(30, 41, 59, 0.58);
+              border: 1px solid rgba(255, 255, 255, 0.07);
               color: #e2e8f0;
               font-size: 13px;
               font-weight: 600;
@@ -497,42 +518,68 @@ jobs:
               align-items: center;
               justify-content: center;
               gap: 5px;
+              cursor: pointer;
+              touch-action: none;
             }
             .soft-btn.pressed, .soft-btn:active {
               transform: scale(0.95);
               background: rgba(56, 189, 248, 0.18);
-              border-color: rgba(56, 189, 248, 0.4);
+              border-color: rgba(56, 189, 248, 0.42);
               color: #fff;
             }
 
+            /* Touchpad Alanı & Sanal Kenar Rozeti */
             .touchpad-wrap {
               width: 100%;
               flex: 1;
               display: flex;
               gap: 8px;
               margin-bottom: 8px;
-              min-height: 150px;
+              min-height: 0;
             }
             .touch-surface {
+              position: relative;
               flex: 1;
-              background: rgba(15, 23, 42, 0.75);
-              border: 1px solid rgba(255, 255, 255, 0.08);
+              background: rgba(15, 23, 42, 0.78);
+              border: 1px solid rgba(255, 255, 255, 0.09);
               border-radius: 18px;
               display: flex;
               flex-direction: column;
               align-items: center;
               justify-content: center;
               color: #64748b;
-              font-size: 13px;
-              gap: 6px;
+              font-size: 12.5px;
+              line-height: 1.45;
+              gap: 8px;
               text-align: center;
               padding: 16px;
               touch-action: none;
+              overflow: hidden;
+            }
+            .edge-badge {
+              position: absolute;
+              top: 10px;
+              font-size: 11px;
+              font-weight: 700;
+              padding: 3px 12px;
+              border-radius: 20px;
+              background: rgba(30, 41, 59, 0.78);
+              color: #64748b;
+              border: 1px solid rgba(255, 255, 255, 0.07);
+              pointer-events: none;
+              transition: all 0.18s ease;
+            }
+            .edge-badge.active {
+              background: rgba(2, 132, 199, 0.35);
+              color: #38bdf8;
+              border-color: #38bdf8;
+              box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+              transform: scale(1.04);
             }
             .scroll-bar {
               width: 44px;
-              background: rgba(30, 41, 59, 0.5);
-              border: 1px solid rgba(255, 255, 255, 0.06);
+              background: rgba(30, 41, 59, 0.52);
+              border: 1px solid rgba(255, 255, 255, 0.07);
               border-radius: 18px;
               display: flex;
               flex-direction: column;
@@ -552,17 +599,16 @@ jobs:
               gap: 10px;
             }
 
-            /* ORİJİNAL DOCK & SESLİ ARAMA BUTONU */
+            /* Alt Mod Seçici & Sesli Arama Mikrofonu */
             .mode-dock {
               display: grid;
               grid-template-columns: 1fr auto 1fr;
               align-items: center;
               gap: 10px;
-              background: rgba(15, 23, 42, 0.85);
-              border: 1px solid rgba(255, 255, 255, 0.07);
+              background: rgba(15, 23, 42, 0.88);
+              border: 1px solid rgba(255, 255, 255, 0.08);
               padding: 5px 8px;
               border-radius: 18px;
-              margin-bottom: 6px;
             }
             .dock-tab {
               height: 42px;
@@ -576,9 +622,10 @@ jobs:
               align-items: center;
               justify-content: center;
               gap: 6px;
+              cursor: pointer;
             }
             .dock-tab.active {
-              background: rgba(56, 189, 248, 0.15);
+              background: rgba(56, 189, 248, 0.16);
               color: #38bdf8;
             }
             .mic-center-btn {
@@ -598,12 +645,12 @@ jobs:
               transform: scale(0.92);
             }
 
-            /* ORİJİNAL KLAVYE ÇUBUĞU */
+            /* Alt Metin / Klavye Çubuğu */
             .keyboard-bar {
               display: flex;
               gap: 8px;
-              background: rgba(30, 41, 59, 0.55);
-              border: 1px solid rgba(255, 255, 255, 0.06);
+              background: rgba(30, 41, 59, 0.58);
+              border: 1px solid rgba(255, 255, 255, 0.07);
               padding: 5px;
               border-radius: 13px;
             }
@@ -619,7 +666,7 @@ jobs:
             }
             .kb-input::placeholder { color: #64748b; }
             .kb-btn {
-              background: rgba(51, 65, 85, 0.7);
+              background: rgba(51, 65, 85, 0.72);
               color: #e2e8f0;
               border: none;
               border-radius: 9px;
@@ -628,12 +675,13 @@ jobs:
               font-weight: 600;
               cursor: pointer;
             }
+            .kb-btn:active { transform: scale(0.94); }
             .kb-btn.send {
               background: #0284c7;
               color: #fff;
             }
 
-            /* BLUETOOTH TARAMA MODAL */
+            /* Bluetooth Cihaz Seçim Modalı */
             .modal-backdrop {
               position: fixed;
               inset: 0;
@@ -643,7 +691,7 @@ jobs:
               align-items: center;
               justify-content: center;
               padding: 14px;
-              z-index: 100;
+              z-index: 999;
             }
             .modal-backdrop.open { display: flex; }
             .modal {
@@ -653,7 +701,7 @@ jobs:
               border: 1px solid rgba(255, 255, 255, 0.1);
               border-radius: 20px;
               padding: 16px;
-              max-height: 88vh;
+              max-height: 86vh;
               display: flex;
               flex-direction: column;
             }
@@ -665,19 +713,19 @@ jobs:
             }
             .modal-title { font-size: 15px; font-weight: 700; color: #f8fafc; }
             .close-x {
-              width: 30px;
-              height: 30px;
+              width: 32px;
+              height: 32px;
               border-radius: 8px;
               border: none;
-              background: rgba(255,255,255,0.07);
+              background: rgba(255, 255, 255, 0.08);
               color: #cbd5e1;
-              font-size: 15px;
+              font-size: 16px;
               cursor: pointer;
             }
             .scan-info {
               font-size: 12px;
               color: #93c5fd;
-              margin-bottom: 14px;
+              margin-bottom: 10px;
               line-height: 1.4;
             }
             .dev-list {
@@ -686,11 +734,11 @@ jobs:
               display: flex;
               flex-direction: column;
               gap: 6px;
-              min-height: 110px;
-              margin-bottom: 8px;
+              min-height: 120px;
+              margin-bottom: 10px;
             }
             .dev-card {
-              background: rgba(15, 23, 42, 0.8);
+              background: rgba(15, 23, 42, 0.82);
               border: 1px solid rgba(255, 255, 255, 0.06);
               border-radius: 11px;
               padding: 9px 11px;
@@ -699,6 +747,7 @@ jobs:
               align-items: center;
               cursor: pointer;
             }
+            .dev-card:active { background: rgba(56, 189, 248, 0.15); }
             .dev-title { font-size: 12px; font-weight: 600; color: #f1f5f9; }
             .dev-mac { font-size: 11px; color: #64748b; margin-top: 2px; }
             .dev-tag {
@@ -709,39 +758,43 @@ jobs:
               color: #38bdf8;
               font-weight: 700;
             }
+
+            @media (max-height: 620px) {
+              .stage-panel { height: 320px; }
+              .dpad-ring { transform: scale(0.92); }
+            }
           </style>
           </head>
           <body>
 
-            <!-- EN ÜST: SADECE BAŞLIK (BUTON YOK) -->
-            <div class="brand-zone">
-              <span class="brand-title">KUMANDARUS</span>
-              <span class="brand-sub">Akıllı Projeksiyon & TV</span>
+            <!-- ÜST BOŞLUK: SADECE UYGULAMA İSMİ (BUTON YOK) -->
+            <div class="brand-hero">
+              <span class="brand-name">KUMANDARUS</span>
+              <span class="brand-caption">Akıllı Projeksiyon & TV</span>
             </div>
 
-            <!-- ORTA ALAN -->
-            <div class="main-stage">
+            <!-- BAŞPARMAK ERİŞİM BÖLGESİ -->
+            <div class="thumb-deck">
+
+              <!-- Güç (IR), Bağlantı Durumu ve Bluetooth Seçici (Her İki Sekmede Sabit) -->
+              <div class="top-actions">
+                <button class="icon-pill power" onclick="triggerHybridPower()" title="Güç (IR)">
+                  <svg viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+                </button>
+
+                <div class="status-pill" onclick="reconnectOrScan()">
+                  <div id="statusDot" class="dot"></div>
+                  <span id="statusText">Bağlı Değil</span>
+                </div>
+
+                <button id="btnScanner" class="icon-pill" onclick="openScanner()" title="Bluetooth Cihazlar">
+                  <svg viewBox="0 0 24 24"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg>
+                </button>
+              </div>
 
               <!-- KUMANDA MODU -->
               <div id="panelRemote" class="stage-panel active">
 
-                <!-- AŞAĞI, YÖN TUŞLARININ HEMEN ÜSTÜNE İNDİRİLEN ÜST BUTONLAR -->
-                <div class="header-cluster">
-                  <button class="icon-pill power" onclick="triggerHybridPower()" title="Güç (IR)">
-                    <svg viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
-                  </button>
-
-                  <div class="status-pill" onclick="reconnectOrScan()">
-                    <div id="statusDot" class="dot"></div>
-                    <span id="statusText">Bağlı Değil</span>
-                  </div>
-
-                  <button class="icon-pill" onclick="openScanner()" title="Bluetooth Cihazlar">
-                    <svg viewBox="0 0 24 24"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg>
-                  </button>
-                </div>
-
-                <!-- SİHİRLİ İMLEÇ (JİROSKOP) ÇUBUĞU -->
                 <div class="gyro-bar">
                   <button id="gyroBtn" class="gyro-btn" onclick="toggleGyroMouse()">
                     <svg viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
@@ -750,27 +803,25 @@ jobs:
                   <button id="sensBtn" class="sens-pill" onclick="cycleSensitivity()">Hız: Orta</button>
                 </div>
 
-                <!-- D-PAD YÖN TUŞLARI -->
                 <div id="dpadRing" class="dpad-ring">
-                  <button class="d-btn d-up" data-hold-key="82">
+                  <button class="d-btn d-up" data-hold-key="82" title="Yukarı">
                     <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
                   </button>
-                  <button class="d-btn d-left" data-hold-key="80">
+                  <button class="d-btn d-left" data-hold-key="80" title="Sol">
                     <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
                   </button>
-                  <button id="okButton" class="d-btn d-ok">
+                  <button id="okButton" class="d-ok" title="Tamam">
                     <span id="okMainLabel">OK</span>
                     <small id="okSubLabel"></small>
                   </button>
-                  <button class="d-btn d-right" data-hold-key="79">
+                  <button class="d-btn d-right" data-hold-key="79" title="Sağ">
                     <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
                   </button>
-                  <button class="d-btn d-down" data-hold-key="81">
+                  <button class="d-btn d-down" data-hold-key="81" title="Aşağı">
                     <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
                   </button>
                 </div>
 
-                <!-- ALT KONTROL TUŞLARI -->
                 <div class="control-rows">
                   <div class="btn-row">
                     <button class="soft-btn" onclick="tapBack()">
@@ -780,9 +831,10 @@ jobs:
                       <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Home
                     </button>
                     <button class="soft-btn" onclick="tapMenu()">
-                      <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg> Menü
+                      <svg viewBox="0 0 24 24"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg> Menü
                     </button>
                   </div>
+
                   <div class="btn-row">
                     <button class="soft-btn" data-hold-consumer="234">
                       <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="16" y1="12" x2="22" y2="12"/></svg> Ses -
@@ -795,14 +847,16 @@ jobs:
                     </button>
                   </div>
                 </div>
+
               </div>
 
-              <!-- TOUCHPAD MODU -->
+              <!-- TOUCHPAD MODU (Sanal Ekran Sınırı Otomatik Kaydırma & Çift Parmak) -->
               <div id="panelTouch" class="stage-panel">
                 <div class="touchpad-wrap">
                   <div id="touchSurface" class="touch-surface">
+                    <div id="edgeIndicator" class="edge-badge">Sanal Ekran Kenar Kaydırma Aktif</div>
                     <svg viewBox="0 0 24 24" style="width:28px;height:28px;opacity:0.45;"><rect x="6" y="3" width="12" height="18" rx="6"/><line x1="12" y1="7" x2="12" y2="11"/></svg>
-                    <span>Kaydırarak imleci yönetin<br>Tıklamak için dokunun</span>
+                    <span>İmleci sürükleyin • Tıklamak için dokunun<br>İmleç ekran sonuna dayandığında otomatik kaydırır</span>
                   </div>
                   <div id="scrollStrip" class="scroll-bar">
                     <span>▲</span>
@@ -816,40 +870,40 @@ jobs:
                 </div>
               </div>
 
+              <!-- Kumanda | Sesli Arama Mikrofonu | Touchpad -->
+              <div class="mode-dock">
+                <button id="tabRemote" class="dock-tab active" onclick="switchMode('remote')">
+                  <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="9" r="2"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+                  Kumanda
+                </button>
+
+                <button class="mic-center-btn" onclick="startVoice()" title="Sesli Arama">
+                  <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                </button>
+
+                <button id="tabTouch" class="dock-tab" onclick="switchMode('touch')">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="12" y1="15" x2="12" y2="20"/></svg>
+                  Touchpad
+                </button>
+              </div>
+
+              <!-- Alt Klavye Çubuğu (Enter Destekli) -->
+              <div class="keyboard-bar">
+                <input id="manualText" class="kb-input" type="text" enterkeyhint="send" autocomplete="off" placeholder="Metin yazın veya mikrofona dokunun..." />
+                <button class="kb-btn" onclick="tapKey(42)" title="Sil">⌫</button>
+                <button class="kb-btn send" onclick="sendManualText()">Gönder</button>
+              </div>
+
             </div>
 
-            <!-- Kumanda | Mikrofon (Sesli Yazma) | Touchpad -->
-            <div class="mode-dock">
-              <button id="tabRemote" class="dock-tab active" onclick="switchMode('remote')">
-                <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="9" r="2"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
-                Kumanda
-              </button>
-
-              <button class="mic-center-btn" onclick="startVoice()" title="Sesli Arama">
-                <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-              </button>
-
-              <button id="tabTouch" class="dock-tab" onclick="switchMode('touch')">
-                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="12" y1="15" x2="12" y2="20"/></svg>
-                Touchpad
-              </button>
-            </div>
-
-            <!-- ALT KLAVYE ÇUBUĞU -->
-            <div class="keyboard-bar">
-              <input id="manualText" class="kb-input" type="text" placeholder="Metin yazın veya mikrofona dokunun..." />
-              <button class="kb-btn" onclick="tapKey(42)" title="Sil">⌫</button>
-              <button class="kb-btn send" onclick="sendManualText()">Gönder</button>
-            </div>
-
-            <!-- BLUETOOTH TARAMA MODAL -->
+            <!-- Bluetooth Cihaz Tarama Modalı -->
             <div id="scanModal" class="modal-backdrop">
               <div class="modal">
                 <div class="modal-head">
                   <span class="modal-title">Bluetooth Cihaz Seçin</span>
                   <button class="close-x" onclick="closeScanner()">✕</button>
                 </div>
-                <div id="scanStatus" class="scan-info" style="margin-bottom:8px;">Cihazlar aranıyor...</div>
+                <div id="scanStatus" class="scan-info">Cihazlar aranıyor...</div>
                 <div id="deviceList" class="dev-list"></div>
                 <button class="soft-btn" onclick="rescan()">Yeniden Tara</button>
               </div>
@@ -859,6 +913,8 @@ jobs:
             const foundDevices = {};
             let isConnected = false;
             let gyroEnabled = false;
+            let manualModalConnect = false;
+            let badgeTimer = null;
 
             const sensLevels = [
               { label: 'Yavaş', val: 14 },
@@ -868,7 +924,11 @@ jobs:
             let sensIndex = 1;
 
             function vibrate(ms = 14) {
-              if (navigator.vibrate) navigator.vibrate(ms);
+              if (window.AndroidBridge && window.AndroidBridge.vibrate) {
+                window.AndroidBridge.vibrate(ms);
+              } else if (navigator.vibrate) {
+                navigator.vibrate(ms);
+              }
             }
 
             function switchMode(mode) {
@@ -878,18 +938,14 @@ jobs:
               document.getElementById('panelRemote').classList.toggle('active', mode === 'remote');
               document.getElementById('panelTouch').classList.toggle('active', mode === 'touch');
 
-              if (mode === 'remote') {
-                if (gyroEnabled) {
-                  gyroEnabled = false;
-                  updateGyroUi();
-                }
-                if (window.AndroidBridge) {
-                  window.AndroidBridge.recoverDpadFocus();
-                }
-              } else {
-                if (window.AndroidBridge) {
-                  window.AndroidBridge.releaseAllHid();
-                }
+              if (mode === 'remote' && gyroEnabled) {
+                gyroEnabled = false;
+                updateGyroUi();
+                if (window.AndroidBridge) window.AndroidBridge.setGyroEnabled(false);
+              }
+              if (window.AndroidBridge) {
+                window.AndroidBridge.releaseAllHid();
+                window.AndroidBridge.resetVirtualCursor();
               }
             }
 
@@ -978,21 +1034,48 @@ jobs:
                 tapKey(40);
                 return;
               }
-              vibrate();
+              vibrate(16);
               if (window.AndroidBridge) window.AndroidBridge.sendText(val);
               input.value = '';
             }
 
-            (function initHoldButtons() {
+            // Telefon klavyesinden Enter / Gönder tuşuyla anında gönderim
+            document.getElementById('manualText').addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.keyCode === 13) {
+                e.preventDefault();
+                sendManualText();
+              }
+            });
+
+            function bindPress(btn, onDown, onUp) {
+              let active = false;
+              const start = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (active) return;
+                active = true;
+                btn.classList.add('pressed');
+                onDown();
+              };
+              const end = (e) => {
+                if (e) { e.preventDefault(); e.stopPropagation(); }
+                if (!active) return;
+                active = false;
+                btn.classList.remove('pressed');
+                if (onUp) onUp();
+              };
+              btn.addEventListener('touchstart', start, { passive: false });
+              btn.addEventListener('touchend', end, { passive: false });
+              btn.addEventListener('touchcancel', end, { passive: false });
+              btn.addEventListener('mousedown', start);
+              btn.addEventListener('mouseup', end);
+              btn.addEventListener('mouseleave', end);
+            }
+
+            (function initControls() {
               document.querySelectorAll('[data-hold-key]').forEach((btn) => {
                 const keyCode = parseInt(btn.getAttribute('data-hold-key'), 10);
-                let active = false;
-
-                const startHold = (e) => {
-                  e.preventDefault();
-                  if (active) return;
-                  active = true;
-                  btn.classList.add('pressed');
+                bindPress(btn, () => {
                   vibrate(14);
                   if (gyroEnabled) {
                     gyroEnabled = false;
@@ -1000,70 +1083,34 @@ jobs:
                     if (window.AndroidBridge) window.AndroidBridge.setGyroEnabled(false);
                   }
                   if (window.AndroidBridge) window.AndroidBridge.keyDown(keyCode);
-                };
-
-                const endHold = () => {
-                  if (!active) return;
-                  active = false;
-                  btn.classList.remove('pressed');
+                }, () => {
                   if (window.AndroidBridge) window.AndroidBridge.keyUp(keyCode);
-                };
-
-                btn.addEventListener('touchstart', startHold, { passive: false });
-                btn.addEventListener('touchend', endHold);
-                btn.addEventListener('touchcancel', endHold);
-                btn.addEventListener('mousedown', startHold);
-                btn.addEventListener('mouseup', endHold);
-                btn.addEventListener('mouseleave', endHold);
+                });
               });
 
-              // OK TUŞU: PROJEKSİYONDA OTO-ODAK TETİKLEMESİNİ ÖNLEMEK İÇİN TEK SEFERLİK TEMİZ VURUŞ
+              // OK Tuşu: Oto-odak tetiklemeyen tek atımlık temiz vuruş
               const okBtn = document.getElementById('okButton');
-              let okActive = false;
-              const startOk = (e) => {
-                e.preventDefault();
-                if (okActive) return;
-                okActive = true;
-                okBtn.classList.add('pressed');
+              bindPress(okBtn, () => {
                 vibrate(16);
                 if (gyroEnabled) {
                   clickMouse(1);
                 } else if (window.AndroidBridge) {
-                  window.AndroidBridge.sendKey(40); // Asla tekrar döngüsüne girmez, oto-odaklama başlatmaz!
+                  window.AndroidBridge.sendKey(40);
                 }
-              };
-              const endOk = () => {
-                if (!okActive) return;
-                okActive = false;
-                okBtn.classList.remove('pressed');
-              };
-              okBtn.addEventListener('touchstart', startOk, { passive: false });
-              okBtn.addEventListener('touchend', endOk);
-              okBtn.addEventListener('touchcancel', endOk);
-              okBtn.addEventListener('mousedown', startOk);
-              okBtn.addEventListener('mouseup', endOk);
+              }, null);
 
               document.querySelectorAll('[data-hold-consumer]').forEach((btn) => {
                 const usage = parseInt(btn.getAttribute('data-hold-consumer'), 10);
-                let timer = null;
-
-                const startRepeat = (e) => {
-                  e.preventDefault();
-                  btn.classList.add('pressed');
+                let repeatTimer = null;
+                bindPress(btn, () => {
+                  vibrate(14);
                   tapConsumer(usage);
-                  clearInterval(timer);
-                  timer = setInterval(() => tapConsumer(usage), 140);
-                };
-
-                const stopRepeat = () => {
-                  btn.classList.remove('pressed');
-                  clearInterval(timer);
-                  timer = null;
-                };
-
-                btn.addEventListener('touchstart', startRepeat, { passive: false });
-                btn.addEventListener('touchend', stopRepeat);
-                btn.addEventListener('touchcancel', stopRepeat);
+                  clearInterval(repeatTimer);
+                  repeatTimer = setInterval(() => tapConsumer(usage), 140);
+                }, () => {
+                  clearInterval(repeatTimer);
+                  repeatTimer = null;
+                });
               });
             })();
 
@@ -1071,69 +1118,125 @@ jobs:
               const surface = document.getElementById('touchSurface');
               const strip = document.getElementById('scrollStrip');
               let lastX = 0, lastY = 0, startX = 0, startY = 0, startTime = 0;
-              let accX = 0, accY = 0, timer = null;
+              let accX = 0, accY = 0, moveTimer = null;
+              let twoFinger = false, twoX = 0, twoY = 0;
 
               surface.addEventListener('touchstart', (e) => {
-                const t = e.touches[0];
-                lastX = startX = t.clientX;
-                lastY = startY = t.clientY;
-                startTime = Date.now();
-              }, { passive: true });
-
-              surface.addEventListener('touchmove', (e) => {
-                e.preventDefault();
-                const t = e.touches[0];
-                accX += (t.clientX - lastX) * 1.75;
-                accY += (t.clientY - lastY) * 1.75;
-                lastX = t.clientX;
-                lastY = t.clientY;
-
-                if (!timer) {
-                  timer = setTimeout(() => {
-                    const dx = Math.round(accX);
-                    const dy = Math.round(accY);
-                    accX = 0; accY = 0; timer = null;
-                    if ((dx !== 0 || dy !== 0) && window.AndroidBridge) {
-                      window.AndroidBridge.moveMouse(dx, dy, 0);
-                    }
-                  }, 14);
+                if (e.touches.length === 1) {
+                  twoFinger = false;
+                  const t = e.touches[0];
+                  lastX = startX = t.clientX;
+                  lastY = startY = t.clientY;
+                  startTime = Date.now();
+                } else if (e.touches.length === 2) {
+                  twoFinger = true;
+                  twoX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+                  twoY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
                 }
               }, { passive: false });
 
-              surface.addEventListener('touchend', () => {
-                const dist = Math.hypot(lastX - startX, lastY - startY);
-                if (Date.now() - startTime < 220 && dist < 10) {
-                  clickMouse(1);
+              surface.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                if (e.touches.length === 2) {
+                  const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+                  const my = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+                  const dx = mx - twoX;
+                  const dy = my - twoY;
+                  twoX = mx;
+                  twoY = my;
+
+                  let wV = 0, wH = 0;
+                  if (Math.abs(dy) > 2) wV = dy > 0 ? 1 : -1;
+                  if (Math.abs(dx) > 2) wH = dx > 0 ? 1 : -1;
+                  if ((wV !== 0 || wH !== 0) && window.AndroidBridge) {
+                    window.AndroidBridge.scrollMouse(wV, wH);
+                  }
+                  return;
                 }
+
+                if (e.touches.length === 1) {
+                  const t = e.touches[0];
+                  accX += (t.clientX - lastX) * 1.8;
+                  accY += (t.clientY - lastY) * 1.8;
+                  lastX = t.clientX;
+                  lastY = t.clientY;
+
+                  if (!moveTimer) {
+                    moveTimer = setTimeout(() => {
+                      const dx = Math.round(accX);
+                      const dy = Math.round(accY);
+                      accX = 0; accY = 0; moveTimer = null;
+                      if ((dx !== 0 || dy !== 0) && window.AndroidBridge) {
+                        window.AndroidBridge.moveMouse(dx, dy, 0);
+                      }
+                    }, 14);
+                  }
+                }
+              }, { passive: false });
+
+              surface.addEventListener('touchend', (e) => {
+                if (!twoFinger && e.touches.length === 0) {
+                  const dist = Math.hypot(lastX - startX, lastY - startY);
+                  if (Date.now() - startTime < 220 && dist < 12) {
+                    clickMouse(1);
+                  }
+                }
+                if (e.touches.length === 0) twoFinger = false;
               });
 
-              let lastScrollY = 0;
+              surface.addEventListener('touchcancel', () => { twoFinger = false; });
+
+              let lastStripY = 0;
               strip.addEventListener('touchstart', (e) => {
-                lastScrollY = e.touches[0].clientY;
+                lastStripY = e.touches[0].clientY;
               }, { passive: true });
 
               strip.addEventListener('touchmove', (e) => {
                 e.preventDefault();
                 const y = e.touches[0].clientY;
-                const diff = lastScrollY - y;
-                if (Math.abs(diff) > 14) {
+                const diff = lastStripY - y;
+                if (Math.abs(diff) > 11) {
                   const wheel = diff > 0 ? -1 : 1;
-                  lastScrollY = y;
-                  if (window.AndroidBridge) window.AndroidBridge.moveMouse(0, 0, wheel);
+                  lastStripY = y;
+                  if (window.AndroidBridge) window.AndroidBridge.scrollMouse(wheel, 0);
                 }
               }, { passive: false });
             })();
 
+            window.onEdgeScrollActive = function(dir) {
+              vibrate(10);
+              const badge = document.getElementById('edgeIndicator');
+              if (!badge) return;
+              const labels = {
+                down: '▼ Aşağı Kaydırılıyor',
+                up: '▲ Yukarı Kaydırılıyor',
+                left: '◀ Sola Kaydırılıyor',
+                right: '▶ Sağa Kaydırılıyor'
+              };
+              badge.textContent = labels[dir] || 'Kenar Kaydırma';
+              badge.classList.add('active');
+              clearTimeout(badgeTimer);
+              badgeTimer = setTimeout(() => {
+                badge.classList.remove('active');
+                badge.textContent = 'Sanal Ekran Kenar Kaydırma Aktif';
+              }, 450);
+            };
+
             function openScanner() {
-              vibrate();
+              vibrate(18);
               document.getElementById('scanModal').classList.add('open');
               rescan();
             }
 
             function closeScanner() {
               document.getElementById('scanModal').classList.remove('open');
+              manualModalConnect = false;
               if (window.AndroidBridge) window.AndroidBridge.stopScan();
             }
+
+            document.getElementById('scanModal').addEventListener('click', (e) => {
+              if (e.target.id === 'scanModal') closeScanner();
+            });
 
             function rescan() {
               for (const k in foundDevices) delete foundDevices[k];
@@ -1155,7 +1258,8 @@ jobs:
                 const item = document.createElement('div');
                 item.className = 'dev-card';
                 item.onclick = () => {
-                  vibrate(20);
+                  vibrate(22);
+                  manualModalConnect = true;
                   document.getElementById('scanStatus').textContent = d.name + ' bağlanıyor...';
                   if (window.AndroidBridge) window.AndroidBridge.connectDevice(d.address);
                 };
@@ -1190,7 +1294,7 @@ jobs:
                 isConnected = true;
                 dot.classList.add('connected');
                 txt.textContent = name;
-                closeScanner();
+                if (manualModalConnect) closeScanner();
               } else if (state === 'CONNECTING') {
                 isConnected = false;
                 dot.classList.add('connecting');
@@ -1224,13 +1328,12 @@ jobs:
           import android.hardware.SensorEventListener
           import android.hardware.SensorManager
           import android.location.LocationManager
-          import android.os.Build
-          import android.os.Bundle
-          import android.os.Handler
-          import android.os.Looper
+          import android.os.*
           import android.speech.RecognizerIntent
+          import android.view.WindowManager
           import android.webkit.*
           import android.widget.Toast
+          import java.io.ByteArrayOutputStream
           import java.util.concurrent.Executors
           import java.util.concurrent.ScheduledFuture
           import java.util.concurrent.TimeUnit
@@ -1249,6 +1352,7 @@ jobs:
               private var connectedDevice: BluetoothDevice? = null
               private var pendingDevice: BluetoothDevice? = null
               private var irManager: ConsumerIrManager? = null
+              private var vibrator: Vibrator? = null
 
               private var sensorManager: SensorManager? = null
               private var gyroSensor: Sensor? = null
@@ -1257,35 +1361,57 @@ jobs:
               private var remX = 0f
               private var remY = 0f
 
+              // Sanal Ekran Koordinatları (4 Yönlü Duvara Çarpma Kaydırması)
+              private var virtX = 480f
+              private var virtY = 270f
+              private val virtWidth = 960f
+              private val virtHeight = 540f
+              private var overflowX = 0f
+              private var overflowY = 0f
+              private val scrollStepThreshold = 18f
+              private var lastEdgeBadgeMs = 0L
+
               private var lastInputWasMouse = false
+              @Volatile private var proxyLoading = false
+
               private val executor = Executors.newSingleThreadScheduledExecutor()
               private var holdRepeatTask: ScheduledFuture<*>? = null
               private val mainHandler = Handler(Looper.getMainLooper())
               private var isAppInForeground = false
 
-              private val REQ_SPEECH = 1001
-              private val REQ_PERMS = 1002
-              private val REQ_ENABLE_BT = 1003
+              private val reqSpeech = 1001
+              private val reqPermsBt = 1002
+              private val reqPermsAudio = 1003
+              private val reqEnableBt = 1004
 
-              private val HID_DESCRIPTOR = intArrayOf(
-                  0x05, 0x01, 0x09, 0x06, 0xA1, 0x01, 0x85, 0x01,
-                  0x05, 0x07, 0x19, 0xE0, 0x29, 0xE7, 0x15, 0x00,
-                  0x25, 0x01, 0x75, 0x01, 0x95, 0x08, 0x81, 0x02,
-                  0x95, 0x01, 0x75, 0x08, 0x81, 0x01, 0x95, 0x06,
-                  0x75, 0x08, 0x15, 0x00, 0x25, 0x65, 0x05, 0x07,
-                  0x19, 0x00, 0x29, 0x65, 0x81, 0x00, 0xC0,
-                  0x05, 0x0C, 0x09, 0x01, 0xA1, 0x01, 0x85, 0x02,
-                  0x19, 0x00, 0x2A, 0x9C, 0x02, 0x15, 0x00, 0x26,
-                  0x9C, 0x02, 0x95, 0x01, 0x75, 0x10, 0x81, 0x00,
-                  0xC0,
-                  0x05, 0x01, 0x09, 0x02, 0xA1, 0x01, 0x85, 0x03,
-                  0x09, 0x01, 0xA1, 0x00, 0x05, 0x09, 0x19, 0x01,
-                  0x29, 0x03, 0x15, 0x00, 0x25, 0x01, 0x95, 0x03,
-                  0x75, 0x01, 0x81, 0x02, 0x95, 0x01, 0x75, 0x05,
-                  0x81, 0x01, 0x05, 0x01, 0x09, 0x30, 0x09, 0x31,
-                  0x09, 0x38, 0x15, 0x81, 0x25, 0x7F, 0x75, 0x08,
-                  0x95, 0x03, 0x81, 0x06, 0xC0, 0xC0
-              ).map { it.toByte() }.toByteArray()
+              private val hidReportDescriptor: ByteArray by lazy { createCompositeHidDescriptor() }
+
+              private fun createCompositeHidDescriptor(): ByteArray {
+                  val out = ByteArrayOutputStream()
+                  fun emit(vararg values: Int) {
+                      for (v in values) out.write(v and 0xFF)
+                  }
+                  // Rapor ID 1: Standart Klavye (8 bayt)
+                  emit(0x05, 0x01, 0x09, 0x06, 0xA1, 0x01, 0x85, 0x01)
+                  emit(0x05, 0x07, 0x19, 0xE0, 0x29, 0xE7, 0x15, 0x00, 0x25, 0x01, 0x75, 0x01, 0x95, 0x08, 0x81, 0x02)
+                  emit(0x95, 0x01, 0x75, 0x08, 0x81, 0x01)
+                  emit(0x95, 0x06, 0x75, 0x08, 0x15, 0x00, 0x25, 0x65, 0x05, 0x07, 0x19, 0x00, 0x29, 0x65, 0x81, 0x00)
+                  emit(0xC0)
+
+                  // Rapor ID 2: Medya & Navigasyon Tuşları (2 bayt)
+                  emit(0x05, 0x0C, 0x09, 0x01, 0xA1, 0x01, 0x85, 0x02)
+                  emit(0x19, 0x00, 0x2A, 0x9C, 0x02, 0x15, 0x00, 0x26, 0x9C, 0x02, 0x95, 0x01, 0x75, 0x10, 0x81, 0x00)
+                  emit(0xC0)
+
+                  // Rapor ID 3: Fare + Dikey Tekerlek + Yatay Pan (5 bayt)
+                  emit(0x05, 0x01, 0x09, 0x02, 0xA1, 0x01, 0x85, 0x03, 0x09, 0x01, 0xA1, 0x00)
+                  emit(0x05, 0x09, 0x19, 0x01, 0x29, 0x03, 0x15, 0x00, 0x25, 0x01, 0x95, 0x03, 0x75, 0x01, 0x81, 0x02)
+                  emit(0x95, 0x01, 0x75, 0x05, 0x81, 0x01)
+                  emit(0x05, 0x01, 0x09, 0x30, 0x09, 0x31, 0x09, 0x38, 0x15, 0x81, 0x25, 0x7F, 0x75, 0x08, 0x95, 0x03, 0x81, 0x06)
+                  emit(0x05, 0x0C, 0x0A, 0x38, 0x02, 0x15, 0x81, 0x25, 0x7F, 0x75, 0x08, 0x95, 0x01, 0x81, 0x06)
+                  emit(0xC0, 0xC0)
+                  return out.toByteArray()
+              }
 
               private val btReceiver = object : BroadcastReceiver() {
                   override fun onReceive(context: Context?, intent: Intent?) {
@@ -1312,12 +1438,24 @@ jobs:
                                   hidDevice?.connect(device)
                               }
                           }
+                          BluetoothAdapter.ACTION_STATE_CHANGED -> {
+                              val state = intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR)
+                              if (state == BluetoothAdapter.STATE_ON && hasBluetoothPermissions()) {
+                                  ensureHidAndAutoConnect()
+                              }
+                          }
                       }
                   }
               }
 
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
+
+                  // Kumanda açıkken ekranın kilitlenmesini engelle ve sistem çubuklarını temaya uydur
+                  window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                  window.statusBarColor = 0xFF141C2C.toInt()
+                  window.navigationBarColor = 0xFF0B0E14.toInt()
+
                   prefs = getSharedPreferences("kumandarus_prefs", Context.MODE_PRIVATE)
                   webView = WebView(this)
                   setContentView(webView)
@@ -1325,6 +1463,7 @@ jobs:
                   val btManager = getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager
                   btAdapter = btManager?.adapter
                   irManager = getSystemService(Context.CONSUMER_IR_SERVICE) as? ConsumerIrManager
+                  vibrator = getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
 
                   sensorManager = getSystemService(Context.SENSOR_SERVICE) as? SensorManager
                   gyroSensor = sensorManager?.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
@@ -1333,6 +1472,7 @@ jobs:
                       addAction(BluetoothDevice.ACTION_FOUND)
                       addAction(BluetoothAdapter.ACTION_DISCOVERY_FINISHED)
                       addAction(BluetoothDevice.ACTION_BOND_STATE_CHANGED)
+                      addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
                   }
                   registerReceiver(btReceiver, filter)
 
@@ -1351,14 +1491,14 @@ jobs:
                   }
                   webView.loadUrl("file:///android_asset/kumandarus.html")
 
-                  requestNeededPermissions()
+                  requestBluetoothPermissions()
               }
 
               override fun onResume() {
                   super.onResume()
                   isAppInForeground = true
                   if (isGyroActive) registerGyroscope(true)
-                  if (hasRequiredPermissions()) ensureHidAndAutoConnect()
+                  if (hasBluetoothPermissions()) ensureHidAndAutoConnect()
               }
 
               override fun onPause() {
@@ -1373,20 +1513,23 @@ jobs:
                   releaseAllHidChannels()
                   registerGyroscope(false)
                   try { unregisterReceiver(btReceiver) } catch (_: Exception) {}
-                  btAdapter?.cancelDiscovery()
+                  try { btAdapter?.cancelDiscovery() } catch (_: Exception) {}
+                  try {
+                      hidDevice?.let { btAdapter?.closeProfileProxy(BluetoothProfile.HID_DEVICE, it) }
+                  } catch (_: Exception) {}
               }
 
-              private fun buildRedmiSafeNecPattern(b0: Int, b1: Int, cmd: Int): IntArray {
-                  val invCmd = (cmd.inv()) and 0xFF
+              // YALNIZCA GÜÇ TUŞU TARAFINDAN KULLANILAN NEC IR VERİCİSİ
+              private fun buildNecFrame(b0: Int, b1: Int, cmd: Int): IntArray {
+                  val invCmd = cmd.inv() and 0xFF
                   val pattern = IntArray(68)
                   pattern[0] = 9000
                   pattern[1] = 4500
                   var idx = 2
-                  val bytes = intArrayOf(b0 and 0xFF, b1 and 0xFF, cmd and 0xFF, invCmd)
-                  for (b in bytes) {
+                  for (byteVal in intArrayOf(b0 and 0xFF, b1 and 0xFF, cmd and 0xFF, invCmd)) {
                       for (bit in 0 until 8) {
                           pattern[idx++] = 560
-                          pattern[idx++] = if (((b shr bit) and 1) == 1) 1690 else 560
+                          pattern[idx++] = if (((byteVal shr bit) and 1) == 1) 1690 else 560
                       }
                   }
                   pattern[66] = 560
@@ -1394,18 +1537,16 @@ jobs:
                   return pattern
               }
 
-              private fun transmitNec(b0: Int, b1: Int, cmd: Int) {
-                  val ir = irManager
-                  if (ir == null || !ir.hasIrEmitter()) return
+              private fun transmitNecPower(b0: Int, b1: Int, cmd: Int) {
+                  val ir = irManager ?: return
+                  if (!ir.hasIrEmitter()) return
                   executor.execute {
                       try {
-                          val pattern = buildRedmiSafeNecPattern(b0, b1, cmd)
-                          ir.transmit(38000, pattern)
+                          val frame = buildNecFrame(b0, b1, cmd)
+                          ir.transmit(38000, frame)
                           Thread.sleep(95)
-                          ir.transmit(38000, pattern)
-                      } catch (e: Exception) {
-                          e.printStackTrace()
-                      }
+                          ir.transmit(38000, frame)
+                      } catch (_: Exception) {}
                   }
               }
 
@@ -1428,7 +1569,6 @@ jobs:
 
                   val rotX = event.values[0]
                   val rotZ = event.values[2]
-
                   val deadzone = 0.035f
                   val cleanZ = if (abs(rotZ) < deadzone) 0f else rotZ
                   val cleanX = if (abs(rotX) < deadzone) 0f else rotX
@@ -1436,7 +1576,6 @@ jobs:
 
                   val rawDx = (-cleanZ * gyroSensitivity) + remX
                   val rawDy = (-cleanX * gyroSensitivity) + remY
-
                   val dx = rawDx.roundToInt()
                   val dy = rawDy.roundToInt()
 
@@ -1444,38 +1583,41 @@ jobs:
                   remY = rawDy - dy
 
                   if (dx != 0 || dy != 0) {
-                      sendMouseReport(0, dx, dy, 0)
+                      sendMouseReport(0, dx, dy, 0, 0)
                   }
               }
 
               override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 
-              private fun getRequiredPermissions(): List<String> {
-                  val list = mutableListOf(
-                      Manifest.permission.ACCESS_FINE_LOCATION,
-                      Manifest.permission.ACCESS_COARSE_LOCATION,
-                      Manifest.permission.RECORD_AUDIO
-                  )
-                  if (Build.VERSION.SDK_INT >= 31) {
-                      list.add(Manifest.permission.BLUETOOTH_SCAN)
-                      list.add(Manifest.permission.BLUETOOTH_CONNECT)
-                      list.add(Manifest.permission.BLUETOOTH_ADVERTISE)
+              private fun getBluetoothPermissions(): List<String> {
+                  return if (Build.VERSION.SDK_INT >= 31) {
+                      listOf(
+                          Manifest.permission.BLUETOOTH_SCAN,
+                          Manifest.permission.BLUETOOTH_CONNECT,
+                          Manifest.permission.BLUETOOTH_ADVERTISE
+                      )
+                  } else {
+                      listOf(
+                          Manifest.permission.BLUETOOTH,
+                          Manifest.permission.BLUETOOTH_ADMIN,
+                          Manifest.permission.ACCESS_FINE_LOCATION,
+                          Manifest.permission.ACCESS_COARSE_LOCATION
+                      )
                   }
-                  return list
               }
 
-              private fun hasRequiredPermissions(): Boolean {
-                  return getRequiredPermissions().all {
+              private fun hasBluetoothPermissions(): Boolean {
+                  return getBluetoothPermissions().all {
                       checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED
                   }
               }
 
-              private fun requestNeededPermissions(): Boolean {
-                  val missing = getRequiredPermissions().filter {
+              private fun requestBluetoothPermissions(): Boolean {
+                  val missing = getBluetoothPermissions().filter {
                       checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
                   }
                   return if (missing.isNotEmpty()) {
-                      requestPermissions(missing.toTypedArray(), REQ_PERMS)
+                      requestPermissions(missing.toTypedArray(), reqPermsBt)
                       false
                   } else {
                       ensureHidAndAutoConnect()
@@ -1485,7 +1627,13 @@ jobs:
 
               override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
                   super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-                  ensureHidAndAutoConnect()
+                  if (requestCode == reqPermsBt && hasBluetoothPermissions()) {
+                      ensureHidAndAutoConnect()
+                  } else if (requestCode == reqPermsAudio) {
+                      if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                          startNativeVoiceInput()
+                      }
+                  }
               }
 
               private fun saveLastDevice(device: BluetoothDevice) {
@@ -1501,29 +1649,34 @@ jobs:
 
                   val proxy = hidDevice
                   if (proxy != null) {
-                      val alreadyConnected = try { proxy.connectedDevices.firstOrNull() } catch (_: Exception) { null }
-                      if (alreadyConnected != null) {
-                          connectedDevice = alreadyConnected
-                          notifyWebStatus("CONNECTED", alreadyConnected.name ?: "Cihaz")
+                      val active = try { proxy.connectedDevices.firstOrNull() } catch (_: Exception) { null }
+                      if (active != null) {
+                          connectedDevice = active
+                          notifyWebStatus("CONNECTED", active.name ?: "Cihaz")
                           return
                       }
                       autoReconnectToSaved()
                       return
                   }
 
+                  if (proxyLoading) return
+                  proxyLoading = true
+
                   adapter.getProfileProxy(this, object : BluetoothProfile.ServiceListener {
                       override fun onServiceConnected(profile: Int, proxyObj: BluetoothProfile?) {
+                          proxyLoading = false
                           if (profile == BluetoothProfile.HID_DEVICE) {
                               hidDevice = proxyObj as BluetoothHidDevice
                               registerHidApp()
                           }
                       }
                       override fun onServiceDisconnected(profile: Int) {
+                          proxyLoading = false
                           if (profile == BluetoothProfile.HID_DEVICE) {
                               hidDevice = null
                               connectedDevice = null
                               if (isAppInForeground) {
-                                  mainHandler.postDelayed({ ensureHidAndAutoConnect() }, 600)
+                                  mainHandler.postDelayed({ ensureHidAndAutoConnect() }, 500)
                               }
                           }
                       }
@@ -1536,7 +1689,7 @@ jobs:
                       "Smart TV ve Projeksiyon Kumandasi",
                       "Android",
                       BluetoothHidDevice.SUBCLASS1_COMBO,
-                      HID_DESCRIPTOR
+                      hidReportDescriptor
                   )
                   hidDevice?.registerApp(sdp, null, null, executor, object : BluetoothHidDevice.Callback() {
                       override fun onAppStatusChanged(pluggedDevice: BluetoothDevice?, registered: Boolean) {
@@ -1545,7 +1698,7 @@ jobs:
                           } else {
                               hidDevice = null
                               if (isAppInForeground) {
-                                  mainHandler.postDelayed({ ensureHidAndAutoConnect() }, 800)
+                                  mainHandler.postDelayed({ ensureHidAndAutoConnect() }, 700)
                               }
                           }
                       }
@@ -1572,12 +1725,11 @@ jobs:
                   })
               }
 
-              // MAKSİMUM HIZDA YENİDEN BAĞLANMA
+              // SADECE KAYITLI SON CİHAZA MAKSİMUM HIZLA BAĞLANIR
               private fun autoReconnectToSaved(pluggedDevice: BluetoothDevice? = null) {
                   val adapter = btAdapter ?: return
                   val proxy = hidDevice ?: return
 
-                  // RF bant genişliğini harcayan taramayı anında kes
                   if (adapter.isDiscovering) {
                       try { adapter.cancelDiscovery() } catch (_: Exception) {}
                   }
@@ -1591,14 +1743,21 @@ jobs:
 
                   val savedAddr = prefs.getString("last_addr", null)
                   val target: BluetoothDevice? = when {
-                      !savedAddr.isNullOrBlank() -> adapter.bondedDevices?.firstOrNull { it.address == savedAddr } ?: try { adapter.getRemoteDevice(savedAddr) } catch (_: Exception) { null }
+                      !savedAddr.isNullOrBlank() -> {
+                          try {
+                              adapter.bondedDevices?.firstOrNull { it.address.equals(savedAddr, ignoreCase = true) }
+                                  ?: adapter.getRemoteDevice(savedAddr)
+                          } catch (_: Exception) { null }
+                      }
                       pluggedDevice != null && pluggedDevice.bondState == BluetoothDevice.BOND_BONDED -> pluggedDevice
-                      else -> adapter.bondedDevices?.firstOrNull()
+                      else -> null
                   }
 
-                  if (target != null) {
+                  if (target != null && target.bondState == BluetoothDevice.BOND_BONDED) {
                       notifyWebStatus("CONNECTING", target.name ?: "Cihaz")
-                      proxy.connect(target)
+                      executor.execute {
+                          try { proxy.connect(target) } catch (_: Exception) {}
+                      }
                   } else {
                       syncUiConnectionState()
                   }
@@ -1636,39 +1795,43 @@ jobs:
 
               private fun startLiveDiscovery() {
                   runOnUiThread {
-                      if (!requestNeededPermissions()) return@runOnUiThread
+                      if (!requestBluetoothPermissions()) return@runOnUiThread
                       val adapter = btAdapter ?: return@runOnUiThread
                       if (!adapter.isEnabled) {
-                          startActivityForResult(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), REQ_ENABLE_BT)
+                          startActivityForResult(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), reqEnableBt)
                           return@runOnUiThread
                       }
 
-                      adapter.bondedDevices?.forEach { d ->
-                          val n = d.name
-                          if (!n.isNullOrBlank()) {
-                              sendDeviceToWeb(d.address, n, -50, true)
+                      try {
+                          adapter.bondedDevices?.forEach { d ->
+                              val n = try { d.name } catch (_: Exception) { null }
+                              if (!n.isNullOrBlank()) {
+                                  sendDeviceToWeb(d.address, n, -50, true)
+                              }
                           }
-                      }
+                      } catch (_: Exception) {}
 
                       if (Build.VERSION.SDK_INT < 31) {
                           val lm = getSystemService(Context.LOCATION_SERVICE) as? LocationManager
                           val gpsOn = lm?.isProviderEnabled(LocationManager.GPS_PROVIDER) == true ||
                                       lm?.isProviderEnabled(LocationManager.NETWORK_PROVIDER) == true
                           if (!gpsOn) {
-                              Toast.makeText(this, "Yeni cihaz taramasi icin Konum (GPS) acik olmalidir", Toast.LENGTH_LONG).show()
+                              Toast.makeText(this, "Yeni cihaz taramasi icin Konum (GPS) acik olmalidir", Toast.LENGTH_SHORT).show()
                           }
                       }
 
-                      if (adapter.isDiscovering) adapter.cancelDiscovery()
-                      adapter.startDiscovery()
+                      try {
+                          if (adapter.isDiscovering) adapter.cancelDiscovery()
+                          adapter.startDiscovery()
+                      } catch (_: Exception) {}
                   }
               }
 
               private fun connectToAddress(address: String) {
                   runOnUiThread {
                       val adapter = btAdapter ?: return@runOnUiThread
-                      adapter.cancelDiscovery()
-                      val device = adapter.getRemoteDevice(address) ?: return@runOnUiThread
+                      try { adapter.cancelDiscovery() } catch (_: Exception) {}
+                      val device = try { adapter.getRemoteDevice(address) } catch (_: Exception) { null } ?: return@runOnUiThread
                       saveLastDevice(device)
 
                       if (hidDevice == null) {
@@ -1682,21 +1845,27 @@ jobs:
                           notifyWebStatus("CONNECTING", device.name ?: "Cihaz")
                       } else {
                           notifyWebStatus("CONNECTING", device.name ?: "Cihaz")
-                          hidDevice?.connect(device)
+                          executor.execute {
+                              try { hidDevice?.connect(device) } catch (_: Exception) {}
+                          }
                       }
                   }
               }
 
               private fun startNativeVoiceInput() {
                   runOnUiThread {
+                      if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                          requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), reqPermsAudio)
+                          return@runOnUiThread
+                      }
                       try {
                           val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                               putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                               putExtra(RecognizerIntent.EXTRA_LANGUAGE, "tr-TR")
                               putExtra(RecognizerIntent.EXTRA_PROMPT, "Konusun...")
                           }
-                          startActivityForResult(intent, REQ_SPEECH)
-                      } catch (e: Exception) {
+                          startActivityForResult(intent, reqSpeech)
+                      } catch (_: Exception) {
                           Toast.makeText(this, "Sesli yazma desteklenmiyor", Toast.LENGTH_SHORT).show()
                       }
                   }
@@ -1704,18 +1873,18 @@ jobs:
 
               override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
                   super.onActivityResult(requestCode, resultCode, data)
-                  if (requestCode == REQ_SPEECH && resultCode == RESULT_OK) {
+                  if (requestCode == reqSpeech && resultCode == RESULT_OK) {
                       val spoken = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull() ?: return
                       executor.execute {
                           if (connectedDevice == null) {
                               runOnUiThread { ensureHidAndAutoConnect() }
-                              Thread.sleep(450)
+                              Thread.sleep(400)
                           }
                           sendTextViaHid(spoken)
                       }
                       val safe = spoken.replace("'", "\\'")
                       webView.evaluateJavascript("if(window.onNativeSpeechResult) window.onNativeSpeechResult('$safe');", null)
-                  } else if (requestCode == REQ_ENABLE_BT && resultCode == RESULT_OK) {
+                  } else if (requestCode == reqEnableBt && resultCode == RESULT_OK) {
                       ensureHidAndAutoConnect()
                   }
               }
@@ -1725,25 +1894,11 @@ jobs:
                   holdRepeatTask = null
                   val dev = connectedDevice ?: return
                   executor.execute {
-                      hidDevice?.sendReport(dev, 3, byteArrayOf(0, 0, 0, 0))
+                      hidDevice?.sendReport(dev, 3, byteArrayOf(0, 0, 0, 0, 0))
                       Thread.sleep(10)
                       hidDevice?.sendReport(dev, 1, byteArrayOf(0, 0, 0, 0, 0, 0, 0, 0))
                       Thread.sleep(10)
                       hidDevice?.sendReport(dev, 2, byteArrayOf(0, 0))
-                  }
-              }
-
-              private fun wakeUpDpadFocusFromMouse() {
-                  holdRepeatTask?.cancel(true)
-                  holdRepeatTask = null
-                  val dev = connectedDevice ?: return
-                  executor.execute {
-                      hidDevice?.sendReport(dev, 3, byteArrayOf(0, 0, 0, 0))
-                      Thread.sleep(15)
-                      hidDevice?.sendReport(dev, 1, byteArrayOf(0, 0, 82, 0, 0, 0, 0, 0))
-                      Thread.sleep(18)
-                      hidDevice?.sendReport(dev, 1, byteArrayOf(0, 0, 0, 0, 0, 0, 0, 0))
-                      lastInputWasMouse = false
                   }
               }
 
@@ -1757,16 +1912,17 @@ jobs:
                   }
                   executor.execute {
                       if (lastInputWasMouse) {
-                          hidDevice?.sendReport(dev, 3, byteArrayOf(0, 0, 0, 0))
-                          Thread.sleep(15)
+                          hidDevice?.sendReport(dev, 3, byteArrayOf(0, 0, 0, 0, 0))
+                          Thread.sleep(12)
                           lastInputWasMouse = false
                       }
+                      hidDevice?.sendReport(dev, 1, byteArrayOf(0, 0, keyCode.toByte(), 0, 0, 0, 0, 0))
                   }
                   val report = byteArrayOf(0, 0, keyCode.toByte(), 0, 0, 0, 0, 0)
                   holdRepeatTask = executor.scheduleWithFixedDelay({
                       val activeDev = connectedDevice ?: return@scheduleWithFixedDelay
                       hidDevice?.sendReport(activeDev, 1, report)
-                  }, 15, 70, TimeUnit.MILLISECONDS)
+                  }, 120, 80, TimeUnit.MILLISECONDS)
               }
 
               private fun stopHoldKey() {
@@ -1786,14 +1942,14 @@ jobs:
                   }
                   executor.execute {
                       if (lastInputWasMouse) {
-                          hidDevice?.sendReport(dev, 3, byteArrayOf(0, 0, 0, 0))
+                          hidDevice?.sendReport(dev, 3, byteArrayOf(0, 0, 0, 0, 0))
                           Thread.sleep(12)
                           lastInputWasMouse = false
                       }
                       hidDevice?.sendReport(dev, 1, byteArrayOf(modifier.toByte(), 0, keyCode.toByte(), 0, 0, 0, 0, 0))
                       Thread.sleep(22)
                       hidDevice?.sendReport(dev, 1, byteArrayOf(0, 0, 0, 0, 0, 0, 0, 0))
-                      Thread.sleep(16)
+                      Thread.sleep(14)
                   }
               }
 
@@ -1805,7 +1961,7 @@ jobs:
                   }
                   executor.execute {
                       if (lastInputWasMouse) {
-                          hidDevice?.sendReport(dev, 3, byteArrayOf(0, 0, 0, 0))
+                          hidDevice?.sendReport(dev, 3, byteArrayOf(0, 0, 0, 0, 0))
                           Thread.sleep(12)
                           lastInputWasMouse = false
                       }
@@ -1817,17 +1973,119 @@ jobs:
                   }
               }
 
-              private fun sendMouseReport(buttons: Int, dx: Int, dy: Int, wheel: Int) {
+              private fun notifyEdgeBadge(direction: String) {
+                  val now = System.currentTimeMillis()
+                  if (now - lastEdgeBadgeMs > 160) {
+                      lastEdgeBadgeMs = now
+                      runOnUiThread {
+                          webView.evaluateJavascript("if(window.onEdgeScrollActive) window.onEdgeScrollActive('$direction');", null)
+                      }
+                  }
+              }
+
+              // İmleç sanal ekran sınırına dayandığında taşan hareketi kademeli kaydırmaya çevirir
+              private fun evaluateVirtualBounds(dx: Int, dy: Int, wheelV: Int, wheelH: Int): IntArray {
+                  if (wheelV != 0 || wheelH != 0) {
+                      return intArrayOf(dx, dy, wheelV, wheelH)
+                  }
+
+                  var outWheelV = 0
+                  var outWheelH = 0
+
+                  val nextY = virtY + dy
+                  when {
+                      nextY >= virtHeight -> {
+                          virtY = virtHeight
+                          if (dy > 0) {
+                              overflowY += dy
+                              if (overflowY >= scrollStepThreshold) {
+                                  val steps = max(1, (overflowY / scrollStepThreshold).toInt())
+                                  overflowY %= scrollStepThreshold
+                                  outWheelV = -steps
+                                  notifyEdgeBadge("down")
+                              }
+                          } else {
+                              overflowY = 0f
+                          }
+                      }
+                      nextY <= 0f -> {
+                          virtY = 0f
+                          if (dy < 0) {
+                              overflowY += dy
+                              if (overflowY <= -scrollStepThreshold) {
+                                  val steps = max(1, (-overflowY / scrollStepThreshold).toInt())
+                                  overflowY %= scrollStepThreshold
+                                  outWheelV = steps
+                                  notifyEdgeBadge("up")
+                              }
+                          } else {
+                              overflowY = 0f
+                          }
+                      }
+                      else -> {
+                          virtY = nextY
+                          overflowY = 0f
+                      }
+                  }
+
+                  val nextX = virtX + dx
+                  when {
+                      nextX >= virtWidth -> {
+                          virtX = virtWidth
+                          if (dx > 0) {
+                              overflowX += dx
+                              if (overflowX >= scrollStepThreshold) {
+                                  val steps = max(1, (overflowX / scrollStepThreshold).toInt())
+                                  overflowX %= scrollStepThreshold
+                                  outWheelH = steps
+                                  notifyEdgeBadge("right")
+                              }
+                          } else {
+                              overflowX = 0f
+                          }
+                      }
+                      nextX <= 0f -> {
+                          virtX = 0f
+                          if (dx < 0) {
+                              overflowX += dx
+                              if (overflowX <= -scrollStepThreshold) {
+                                  val steps = max(1, (-overflowX / scrollStepThreshold).toInt())
+                                  overflowX %= scrollStepThreshold
+                                  outWheelH = -steps
+                                  notifyEdgeBadge("left")
+                              }
+                          } else {
+                              overflowX = 0f
+                          }
+                      }
+                      else -> {
+                          virtX = nextX
+                          overflowX = 0f
+                      }
+                  }
+
+                  return intArrayOf(dx, dy, outWheelV, outWheelH)
+              }
+
+              private fun sendMouseReport(buttons: Int, dx: Int, dy: Int, wheelV: Int = 0, wheelH: Int = 0) {
                   val dev = connectedDevice ?: return
                   lastInputWasMouse = true
+
+                  val resolved = if (buttons == 0) {
+                      evaluateVirtualBounds(dx, dy, wheelV, wheelH)
+                  } else {
+                      intArrayOf(dx, dy, wheelV, wheelH)
+                  }
+
                   executor.execute {
-                      val cx = max(-127, min(127, dx)).toByte()
-                      val cy = max(-127, min(127, dy)).toByte()
-                      val cw = max(-127, min(127, wheel)).toByte()
-                      hidDevice?.sendReport(dev, 3, byteArrayOf(buttons.toByte(), cx, cy, cw))
-                      if (buttons != 0) {
-                          Thread.sleep(24)
-                          hidDevice?.sendReport(dev, 3, byteArrayOf(0, 0, 0, 0))
+                      val cx = max(-127, min(127, resolved[0])).toByte()
+                      val cy = max(-127, min(127, resolved[1])).toByte()
+                      val cwV = max(-127, min(127, resolved[2])).toByte()
+                      val cwH = max(-127, min(127, resolved[3])).toByte()
+                      hidDevice?.sendReport(dev, 3, byteArrayOf(buttons.toByte(), cx, cy, cwV, cwH))
+                      if (buttons != 0 || cwV.toInt() != 0 || cwH.toInt() != 0) {
+                          Thread.sleep(18)
+                          hidDevice?.sendReport(dev, 3, byteArrayOf(0, 0, 0, 0, 0))
                       }
                   }
               }
@@ -1855,22 +2113,36 @@ jobs:
                       '0' -> Pair(0, 39)
                       ' ' -> Pair(0, 44)
                       '\n' -> Pair(0, 40)
-                      '.' -> Pair(0, 55)
-                      ',' -> Pair(0, 54)
                       '-' -> Pair(0, 45)
+                      '_' -> Pair(2, 45)
+                      '=' -> Pair(0, 46)
+                      '+' -> Pair(2, 46)
+                      ';' -> Pair(0, 51)
+                      ':' -> Pair(2, 51)
+                      ',' -> Pair(0, 54)
+                      '.' -> Pair(0, 55)
+                      '/' -> Pair(0, 56)
                       '?' -> Pair(2, 56)
                       '!' -> Pair(2, 30)
+                      '@' -> Pair(2, 31)
                       else -> null
                   }
               }
 
               inner class AndroidBridge {
                   @JavascriptInterface
+                  fun vibrate(ms: Long) {
+                      try {
+                          vibrator?.vibrate(VibrationEffect.createOneShot(max(1L, ms), VibrationEffect.DEFAULT_AMPLITUDE))
+                      } catch (_: Exception) {}
+                  }
+
+                  @JavascriptInterface
                   fun startScan() = startLiveDiscovery()
 
                   @JavascriptInterface
                   fun stopScan() {
-                      btAdapter?.cancelDiscovery()
+                      try { btAdapter?.cancelDiscovery() } catch (_: Exception) {}
                   }
 
                   @JavascriptInterface
@@ -1879,10 +2151,10 @@ jobs:
                   @JavascriptInterface
                   fun reconnectLast() = runOnUiThread { ensureHidAndAutoConnect() }
 
-                  // SADECE GÜÇ TUŞUNDA IR ÇALIŞIR
+                  // KIZILÖTESİ SADECE GÜÇ TUŞUNDA ÇALIŞIR
                   @JavascriptInterface
                   fun triggerPowerWithIr(b0: Int, b1: Int, cmd: Int) {
-                      transmitNec(0x80, 0x7F, 0x12)
+                      transmitNecPower(0x80, 0x7F, 0x12)
                       if (connectedDevice != null) {
                           sendConsumerUsage(48)
                       } else {
@@ -1894,18 +2166,18 @@ jobs:
                   fun releaseAllHid() = releaseAllHidChannels()
 
                   @JavascriptInterface
-                  fun recoverDpadFocus() = wakeUpDpadFocusFromMouse()
-
-                  @JavascriptInterface
-                  fun sendBackKey() {
-                      sendConsumerUsage(548)
+                  fun resetVirtualCursor() {
+                      virtX = 480f
+                      virtY = 270f
+                      overflowX = 0f
+                      overflowY = 0f
                   }
 
                   @JavascriptInterface
-                  fun sendMenuKey() {
-                      sendConsumerUsage(64)
-                      sendKeyboardKey(0, 101)
-                  }
+                  fun sendBackKey() = sendConsumerUsage(548)
+
+                  @JavascriptInterface
+                  fun sendMenuKey() = sendConsumerUsage(64)
 
                   @JavascriptInterface
                   fun setGyroEnabled(enabled: Boolean) {
@@ -1937,10 +2209,13 @@ jobs:
                   fun sendConsumer(usage: Int) = sendConsumerUsage(usage)
 
                   @JavascriptInterface
-                  fun moveMouse(dx: Int, dy: Int, wheel: Int) = sendMouseReport(0, dx, dy, wheel)
+                  fun moveMouse(dx: Int, dy: Int, wheel: Int) = sendMouseReport(0, dx, dy, wheel, 0)
 
                   @JavascriptInterface
-                  fun clickMouse(button: Int) = sendMouseReport(button, 0, 0, 0)
+                  fun scrollMouse(wheelV: Int, wheelH: Int) = sendMouseReport(0, 0, 0, wheelV, wheelH)
+
+                  @JavascriptInterface
+                  fun clickMouse(button: Int) = sendMouseReport(button, 0, 0, 0, 0)
               }
           }
           EOF
@@ -1953,5 +2228,5 @@ jobs:
       - name: APK Dosyasini Yukle
         uses: actions/upload-artifact@v4
         with:
-          name: kumandarus-v23-apk
+          name: kumandarus-v24-apk
           path: kumandarus.apk
